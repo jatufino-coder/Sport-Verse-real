@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061016">
+  <meta name="description" content="SPORTVERSE · Centro mundial de inteligencia deportiva">
+  <title>SPORTVERSE | Global Sports Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <canvas id="universe" aria-label="Globo terráqueo interactivo"></canvas>
+    <div class="space-grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="SPORTVERSE inicio">
+        <span class="brand-mark"><i></i><i></i><i></i></span>
+        <span class="brand-name">SPORT<span>VERSE</span></span>
+        <span class="brand-divider"></span>
+        <span class="brand-caption">GLOBAL SPORTS INTELLIGENCE</span>
+      </a>
+      <div class="system-state"><span class="live-dot"></span><span>RED GLOBAL ACTIVA</span><span class="state-divider"></span><time id="utc-clock">00:00:00 UTC</time></div>
+      <div class="top-actions">
+        <button class="icon-button sound-toggle" id="sound-toggle" title="Activar ambiente" aria-label="Activar ambiente">♫</button>
+        <button class="profile-button" id="profile-button"><span class="profile-avatar">SV</span><span class="profile-label">CENTRO DE CONTROL</span><span class="chevron">⌄</span></button>
+        <button class="icon-button logout-button" id="logout-button" title="Cerrar sesión" aria-label="Cerrar sesión" hidden>↪</button>
+      </div>
+    </header>
+
+    <main id="home" class="command-center">
+      <section class="world-readout" aria-label="Estado global">
+        <div class="eyebrow"><span class="eyebrow-line"></span> CAMPO DE OPERACIONES <span class="mono">01 / 09</span></div>
+        <h1>EL DEPORTE<br><em>NO TIENE</em> FRONTERAS.</h1>
+        <p>Inteligencia en movimiento. Explora el pulso deportivo del planeta.</p>
+        <div class="world-metrics">
+          <div><span class="metric-value" id="athlete-count">000</span><span class="metric-label">ATLETAS EN RED</span></div>
+          <div><span class="metric-value" id="country-count">013</span><span class="metric-label">NODOS PAÍS</span></div>
+          <div><span class="metric-value">08</span><span class="metric-label">DISCIPLINAS</span></div>
+        </div>
+      </section>
+
+      <div class="globe-hint"><span class="drag-icon">⤧</span> ARRASTRA PARA EXPLORAR <span class="hint-dot">·</span> RUEDA PARA ACERCAR</div>
+      <div class="globe-coordinates"><span id="coords">18° 12′ N / 66° 07′ O</span><span class="coord-line"></span><span>PLANETA TIERRA</span></div>
+
+      <nav class="module-orbit" aria-label="Estaciones SPORTVERSE">
+        <button class="module-node node-athletes" data-module="athletes"><span class="node-index">01</span><span class="node-icon">◉</span><span class="node-name">DEPORTISTAS</span><span class="node-signal"></span></button>
+        <button class="module-node node-talent" data-module="talent"><span class="node-index">02</span><span class="node-icon">⌬</span><span class="node-name">DETECTOR IA</span><span class="node-signal"></span></button>
+        <button class="module-node node-stats" data-module="stats"><span class="node-index">03</span><span class="node-icon">▥</span><span class="node-name">ESTADÍSTICAS</span><span class="node-signal"></span></button>
+        <button class="module-node node-ranking" data-module="ranking"><span class="node-index">04</span><span class="node-icon">♜</span><span class="node-name">RANKING MUNDIAL</span><span class="node-signal"></span></button>
+        <button class="module-node node-planner" data-module="planner"><span class="node-index">05</span><span class="node-icon">▦</span><span class="node-name">PLANIFICADOR</span><span class="node-signal"></span></button>
+        <button class="module-node node-performance" data-module="performance"><span class="node-index">06</span><span class="node-icon">⌁</span><span class="node-name">RENDIMIENTO</span><span class="node-signal"></span></button>
+        <button class="module-node node-teams" data-module="teams"><span class="node-index">07</span><span class="node-icon">◈</span><span class="node-name">EQUIPOS</span><span class="node-signal"></span></button>
+        <button class="module-node node-evaluations" data-module="evaluations"><span class="node-index">08</span><span class="node-icon">⊙</span><span class="node-name">EVALUACIONES</span><span class="node-signal"></span></button>
+        <button class="module-node node-reports" data-module="reports"><span class="node-index">09</span><span class="node-icon">▤</span><span class="node-name">REPORTES</span><span class="node-signal"></span></button>
+      </nav>
+
+      <aside class="world-feed">
+        <div class="feed-heading"><span>SEÑAL EN VIVO</span><span class="feed-live"><i></i> LIVE</span></div>
+        <div class="feed-item"><span class="feed-symbol">↗</span><span><b>+12.8%</b> rendimiento global</span><time>AHORA</time></div>
+        <div class="feed-item"><span class="feed-symbol">◎</span><span><b id="feed-athletes">005</b> perfiles en red</span><time>LOCAL</time></div>
+        <div class="feed-item"><span class="feed-symbol">⌖</span><span>Nuevo foco: <b>Latinoamérica</b></span><time>03 MIN</time></div>
+      </aside>
+
+      <div class="bottom-dock">
+        <div class="dock-left"><span class="weather-icon">☀</span><span>CONDICIONES ÓPTIMAS</span><span class="dock-divider"></span><span class="mono">SYNC 24MS</span><a class="texture-credit" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">EARTH MAP · SOLAR SYSTEM SCOPE · CC BY 4.0</a></div>
+        <button class="country-prompt" id="country-prompt"><span class="pin-icon">⌖</span><span>SELECCIONA UN PUNTO DEL GLOBO</span><span class="prompt-arrow">↗</span></button>
+        <div class="dock-right"><span class="orbit-indicator"><i></i></span><span>ÓRBITA ESTABLE</span><button class="fullscreen-button" id="fullscreen-button" title="Pantalla completa" aria-label="Pantalla completa">⛶</button></div>
+      </div>
+    </main>
+
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <section class="station-panel" id="station-panel" aria-modal="true" role="dialog" aria-labelledby="panel-title">
+        <div class="panel-topline"><span class="panel-category"><i></i><span id="panel-category">ESTACIÓN DE ANÁLISIS</span></span><button class="close-button" id="close-panel" title="Cerrar estación" aria-label="Cerrar">×</button></div>
+        <div class="panel-content" id="panel-content"></div>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="loading-screen" id="loading-screen"><div class="loading-logo">SPORT<span>VERSE</span></div><div class="loading-track"><i></i></div><div class="loading-label">INICIALIZANDO RED GLOBAL</div></div>
+    <section class="auth-screen" id="auth-screen" aria-labelledby="auth-title">
+      <div class="auth-panel">
+        <div class="auth-kicker"><span class="live-dot"></span> ACCESO A LA RED · NODO LOCAL</div>
+        <div class="auth-brand"><span class="brand-mark"><i></i><i></i><i></i></span><span class="brand-name">SPORT<span>VERSE</span></span></div>
+        <h1 id="auth-title">Tu próximo <em>movimiento</em><br>empieza aquí.</h1>
+        <p class="auth-intro">Inteligencia deportiva. Una red sin fronteras.</p>
+        <div class="auth-tabs" role="tablist" aria-label="Acceso a SPORTVERSE">
+          <button type="button" class="auth-tab active" data-auth-mode="login" role="tab" aria-selected="true">Iniciar sesión</button>
+          <button type="button" class="auth-tab" data-auth-mode="register" role="tab" aria-selected="false">Crear usuario</button>
+        </div>
+        <form class="auth-form" id="auth-form">
+          <label for="auth-username">USUARIO</label>
+          <input id="auth-username" name="username" type="text" autocomplete="username" minlength="3" maxlength="24" placeholder="Tu nombre de usuario" required>
+          <label for="auth-password">CONTRASEÑA</label>
+          <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="Mínimo 8 caracteres" required>
+          <div class="auth-confirm" id="auth-confirm-wrap" hidden>
+            <label for="auth-confirm">CONFIRMAR CONTRASEÑA</label>
+            <input id="auth-confirm" name="confirm" type="password" autocomplete="new-password" minlength="8" placeholder="Repite tu contraseña">
+          </div>
+          <p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
+          <button class="auth-submit" id="auth-submit" type="submit">ENTRAR A SPORTVERSE <span>↗</span></button>
+        </form>
+        <p class="auth-footnote">La cuenta se guarda únicamente en este navegador.</p>
+      </div>
+      <div class="auth-orbit-note"><span>01</span> RED GLOBAL DE INTELIGENCIA DEPORTIVA</div>
+    </section>
+  </div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
